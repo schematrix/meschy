@@ -192,6 +192,12 @@ Contributions, bug reports, hardware improvements, and pull requests are always 
 
 ---
 
+## Community Builds
+
+* **[mFkMesch](https://github.com/mFkGames/mFkMesch)**: a low-cost, PCB-free wired build using off-the-shelf modules (ProMicro nRF52840 + Ai-Thinker Ra-01SCH / LLCC68). It includes a custom Meshtastic firmware that enables the LongFast preset on the LLCC68, a Turkish OLED user interface, wiring diagrams and assembly documentation.
+
+---
+
 ## License
 
 This repository contains open-source hardware design files. Please respect the applicable open-source license and the trademarks of third parties.
