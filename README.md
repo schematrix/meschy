@@ -1,12 +1,61 @@
 
 
-U7 HAKKINDA NOT. U7 BİR SMD PARÇA DEĞİL, HARİCİ 0.96" SSD1306 I2C OLED MODÜLÜ İÇİN 4 PİNLİ (GND, VCC, SCL, SDA) BİR HEADER'DIR. BOM'DA U7 İÇİN YAZAN LCSC C5127228 NUMARASI HATALIDIR VE 100µH'LİK BİR GÜÇ BOBİNİNE AİTTİR. BU PARÇAYI SİPARİŞ ETMEYİN VE DİZDİRMEYİN, OLED MODÜLÜNÜ ELLE LEHİMLEYİN. PARÇA NUMARALARI EASYEDA GİBİ PLATFORMLARIN OTOMATİK EŞLEŞTİRMELERİ NEDENİYLE DEĞİŞEBİLİR VEYA KARIŞABİLİR. SİPARİŞ VERMEDEN ÖNCE BOM'DAKİ TÜM PARÇA NUMARALARINI KENDİNİZ KONTROL EDİN.
-U3 (NRF52840 PRO MICRO) HAKKINDA NOT. PCB ÜRETİCİSİNİN PRO MICRO MODÜLÜNÜ DE DİZDİĞİNDEN EMİN OLUN. ÜRETİCİ BU MODÜLÜ DİZMİYORSA MODÜLÜ AYRICA TEDARİK EDİP KARTA KENDİNİZ ELLE LEHİMLEMENİZ GEREKİR.
+## ⚠️ Önemli Üretim Notları
 
-NOTE ON U7. U7 IS A 4-PIN HEADER (GND, VCC, SCL, SDA) FOR AN EXTERNAL 0.96" SSD1306 I2C OLED MODULE AND IS NOT AN SMD PART. THE LCSC NUMBER C5127228 LISTED FOR U7 IN THE BOM IS WRONG BECAUSE IT POINTS TO A 100µH POWER INDUCTOR, SO DO NOT ORDER OR ASSEMBLE THAT PART AND SOLDER THE OLED MODULE BY HAND INSTEAD. PART NUMBERS MAY CHANGE OR GET MIXED UP BECAUSE OF AUTOMATIC MATCHING IN PLATFORMS LIKE EASYEDA, SO PLEASE CHECK EVERY PART NUMBER IN THE BOM YOURSELF BEFORE ORDERING.
-NOTE ON U3 (NRF52840 PRO MICRO). MAKE SURE YOUR PCB MANUFACTURER ALSO ASSEMBLES THE PRO MICRO MODULE. IF THEY DO NOT, YOU WILL NEED TO SOURCE THE MODULE SEPARATELY AND SOLDER IT TO THE BOARD BY HAND.
+Kartı sipariş etmeden veya dizdirmeden önce lütfen bu notları dikkatlice okuyun.
+
+### ⚠️ Tüm Parça Numaralarını Kendiniz Kontrol Edin
+BOM'daki parça numaraları, EasyEDA gibi platformların otomatik parça eşleştirmeleri nedeniyle değişebilir veya karışabilir. Sipariş vermeden önce BOM'daki tüm parça numaralarını şema ve parça datasheet'leri ile karşılaştırarak kontrol edin.
+
+### ⚠️ U7 Bir SMD Parça Değil, OLED Header'ıdır
+U7, harici 0.96" SSD1306 I2C OLED modülü için 4 pinli (GND, VCC, SCL, SDA) bir header'dır. BOM'un önceki versiyonlarında U7 için LCSC C5127228 numarası yazıyordu ve bu numara aslında 100µH'lik bir güç bobinine aittir. Bu parçayı sipariş etmeyin ve dizdirmeyin. U7 BOM'da DNP olarak işaretlenmiştir ve OLED modülünün elle lehimlenmesi gerekir.
+
+### ⚠️ U3 (nRF52840 Pro Micro) Dizilmelidir
+PCB üreticinizin Pro Micro modülünü de dizdiğinden emin olun. BOM'da U3 için tedarikçi parça numarası bulunmadığından üreticilerin çoğu bu modülü kendiliğinden tedarik edemez. Üreticiniz modülü dizmiyorsa modülü ayrıca temin edip karta kendiniz elle lehimlemeniz gerekir.
+
+### ⚠️ L1 (Ra-01SH) Modülünde IPEX Konnektör Lehimli Olmalıdır
+Kartta ayrı bir anten konnektörü yoktur. Anten yalnızca Ra-01SH modülünün üzerindeki IPEX (U.FL) konnektöre bağlanabilir. LCSC C2764087 koduyla gelen modüllerde bu konnektör lehimsiz gelebilir. Ra-01SH'nin IPEX konnektörü lehimli versiyonunu başka bir tedarikçiden alın ve üreticinize consigned parça olarak gönderin. Toplu sipariş vermeden önce bir numune alıp kontrol edin.
+
+### ⚠️ Ra-01SH-P Doğrudan Yerine Takılamaz
+Ra-01SH yerine yüksek güçlü Ra-01SH-P modülünü kullanmayın. İki modülün footprint'i aynı olsa da bu kartta birbirinin yerine kullanılamazlar.
+- 5. pin Ra-01SH'de TXEN, Ra-01SH-P'de ise VCCPA'dır ve boşta bırakılması gerekir.
+- 11. pin Ra-01SH'de RXEN, Ra-01SH-P'de ise RF_EN'dir (PA enable). Bu yüzden PA yanlış zamanlarda kapanır.
+- Ra-01SH-P yayın sırasında 750 mA'e kadar akım çeker ve mevcut güç devresi bunun için tasarlanmamıştır.
+- Ra-01SH-P'nin kendine özel bir firmware ayarı gerekir. Stok Meshtastic sürümleri modülün ön uç (FEM) katına zarar verebilir.
+- Modülün +29 dBm'e kadar çıkan gücü, AB'deki 868 MHz bandının büyük kısmında izin verilen yasal sınırın üzerindedir.
+
+### ⚠️ Anten Takmadan Asla Yayın Yapmayın
+Karta güç vermeden önce IPEX konnektöre her zaman uygun bir 868 MHz veya 915 MHz anten takın. Anten takılmadan yayın yapmak SX1262'ye zarar verebilir.
 
 
+
+
+## ⚠️ Important Manufacturing Notes
+
+Please read these notes carefully before ordering or assembling the board.
+
+### ⚠️ Check All Part Numbers Yourself
+Part numbers in the BOM may change or get mixed up because of automatic part matching in platforms like EasyEDA. Before placing an order, check every part number in the BOM against the schematic and the component datasheets.
+
+### ⚠️ U7 Is an OLED Header, Not an SMD Part
+U7 is a 4-pin header (GND, VCC, SCL, SDA) for an external 0.96" SSD1306 I2C OLED module. Earlier versions of the BOM listed LCSC C5127228 for U7, which is actually a 100µH power inductor. Do not order or assemble that part. U7 is marked as DNP in the BOM and the OLED module must be soldered by hand.
+
+### ⚠️ U3 (nRF52840 Pro Micro) Must Be Assembled
+Make sure your PCB manufacturer also assembles the Pro Micro module. The BOM has no supplier part number for U3, so most manufacturers cannot source it automatically. If your manufacturer does not assemble it, you will need to source the module separately and solder it to the board by hand.
+
+### ⚠️ L1 (Ra-01SH) Must Have the IPEX Connector Pre-Soldered
+The board has no separate antenna connector. The antenna connects only through the IPEX (U.FL) connector on the Ra-01SH module. Modules supplied under LCSC C2764087 may arrive without this connector soldered. Buy the IPEX-soldered version of the Ra-01SH from another supplier and provide it to your manufacturer as a consigned part. Check a sample before placing a large order.
+
+### ⚠️ Ra-01SH-P Is Not a Drop-In Replacement
+Do not replace the Ra-01SH with the high-power Ra-01SH-P. Even though the two modules share the same footprint, they are not interchangeable on this board.
+- Pin 5 is TXEN on the Ra-01SH but VCCPA on the Ra-01SH-P, and it must be left floating.
+- Pin 11 is RXEN on the Ra-01SH but RF_EN (PA enable) on the Ra-01SH-P, so the PA would be switched off at the wrong times.
+- The Ra-01SH-P draws up to 750 mA during transmission, which the current power circuit is not designed for.
+- The Ra-01SH-P needs a dedicated firmware configuration. Stock Meshtastic builds may damage its front-end module.
+- Its output power of up to +29 dBm exceeds the legal limit in most of the EU 868 MHz band.
+
+### ⚠️ Never Transmit Without an Antenna
+Always connect a suitable 868 MHz or 915 MHz antenna to the IPEX connector before powering the board. Transmitting without an antenna can damage the SX1262.
 
 
 
