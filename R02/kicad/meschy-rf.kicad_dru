@@ -1,0 +1,14 @@
+(version 1)
+# SMA pedleri kart kenarina kadar gider (kenara takilan konnektor)
+(rule sma_edge (severity ignore) (condition "A.memberOfFootprint('J1')") (constraint edge_clearance (min 0mm)))
+
+# LAY-15: hat genisligi net sinifina bagli
+(rule w_sinyal (condition "A.NetClass == 'Default' && A.NetName != 'GND'") (constraint track_width (min 0.2mm) (max 0.2mm)))
+(rule w_rf (condition "A.NetClass == 'RF50'") (constraint track_width (min 0.33mm) (max 0.33mm)))
+(rule w_guc (condition "A.NetClass == 'Guc'") (constraint track_width (min 0.5mm) (max 0.5mm)))
+(rule w_yuk (condition "A.NetClass == 'Yuk'") (constraint track_width (min 0.4mm) (max 0.4mm)))
+# Pil sinifi genis bakir alanla tasinir; 0,2 mm yalniz olcum ucu (R2, R8, C4; mikroamper)
+(rule w_pil (condition "A.NetClass == 'Pil'") (constraint track_width (min 0.2mm) (max 0.9mm)))
+
+# Kart kenari halkasi (CHASSIS_GND)
+(rule w_sasi (condition "A.NetClass == 'Sasi'") (constraint track_width (min 0.8mm) (max 0.8mm)))
