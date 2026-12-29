@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "meschy")(type "KiCad")(uri "${KIPRJMOD}/meschy.pretty")(options "")(descr ""))
+)
